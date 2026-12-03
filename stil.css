@@ -1,0 +1,270 @@
+:root {
+  --ton: 14;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 65% 26%);
+  --ana-acik: hsl(var(--ton) 75% 95%);
+  --arka: hsl(var(--ton) 20% 98%);
+  --yuzey: #ffffff;
+  --metin: #1e242b;
+  --metin-soluk: #55606e;
+  --cizgi: #dce1e7;
+  --hata: #b42318;
+  --basari: #067647;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background-color: var(--arka);
+}
+
+header {
+  background-color: var(--ana);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+main {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+section h2 {
+  color: var(--ana);
+  margin-top: 0;
+}
+
+.bolum-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-baslik h2 {
+  margin: 0;
+}
+
+#liste-sayisi {
+  background-color: var(--ana-acik);
+  color: var(--ana-koyu);
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.suzgec-cubugu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.denetim {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.denetim label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#durum {
+  min-height: 1.5rem;
+  margin-block: 0.75rem;
+  font-weight: 500;
+  color: var(--metin-soluk);
+}
+
+#durum[data-durum="hata"] {
+  color: var(--hata);
+  font-weight: 600;
+}
+
+#durum[data-durum="bos"] {
+  color: var(--metin-soluk);
+  font-style: italic;
+}
+
+/* Duyarlı ilan ızgarası: 375px'te tek sütun, 1200px'te çoklu sütun */
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.kart {
+  background-color: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.kart h3 {
+  margin: 0;
+  color: var(--ana);
+  font-size: 1.15rem;
+}
+
+.kart p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.kart p:nth-of-type(2) {
+  color: var(--metin-soluk);
+  font-size: 0.85rem;
+}
+
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--ana);
+  background-color: var(--yuzey);
+  color: var(--ana);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.basvur:hover {
+  background-color: var(--ana-acik);
+}
+
+.basvur[aria-pressed="true"] {
+  background-color: var(--ana);
+  color: #ffffff;
+}
+
+#basvuru {
+  background-color: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  padding: 1.5rem;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#basvuru > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+#basvuru > div:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+#basvuru label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  font: inherit;
+  background-color: var(--yuzey);
+  color: var(--metin);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--ana);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--ana-koyu);
+}
+
+#basvuru-ileti {
+  min-height: 1.5rem;
+  color: var(--basari);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+footer {
+  border-top: 1px solid var(--cizgi);
+  padding: 1.25rem;
+  color: var(--metin-soluk);
+  font-size: 0.9rem;
+  text-align: center;
+}
