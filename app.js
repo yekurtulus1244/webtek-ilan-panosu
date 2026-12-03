@@ -1,7 +1,6 @@
-// app.js: İlanları çeker, süzer, sayfaya çizer ve başvuracaklarım listesini yönetir.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
+// app.js: İlanları modülden alır, süzer, sayfaya çizer ve başvuracaklarım listesini yönetir.
+import { ilanlariYukle } from "./veri.js";
 
-const ADRES = "ilanlar.json";
 const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
@@ -15,7 +14,6 @@ const ALAN_ADI = {
 let ilanlar = [];
 let basvuracaklarim = listeyiOku();
 
-// localStorage'dan listeyi güvenli biçimde okur (bozuk JSON varsa çökmez).
 function listeyiOku() {
   try {
     const kayit = localStorage.getItem(DEPO_ANAHTARI);
@@ -35,13 +33,11 @@ function sayaciGuncelle() {
   $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
 }
 
-// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -72,14 +68,12 @@ function kart(ilan) {
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
 
-// Seçili alan ve arama metnine göre ilanları birlikte süzer.
 function suzVeCiz() {
   const seciliAlan = $("#alan").value;
   const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
@@ -99,7 +93,6 @@ function suzVeCiz() {
 $("#alan").addEventListener("change", suzVeCiz);
 $("#arama").addEventListener("input", suzVeCiz);
 
-// Olay delegasyonu: tüm kart düğmeleri için #ilanlar üzerinde tek dinleyici.
 $("#ilanlar").addEventListener("click", (olay) => {
   const dugme = olay.target.closest(".basvur");
   if (!dugme) return;
@@ -122,13 +115,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`Sunucu hatası (${yanit.status})`);
-    }
-
-    ilanlar = await yanit.json();
+    ilanlar = await ilanlariYukle();
     suzVeCiz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
